@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>اعرف جارك وتواصل معاه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-logo">
+          <h1>اعرف جارك وتواصل معاه</h1>
+        </div>
+        <div class="header-dev">
+          <span id="devCredit" style="cursor: pointer; user-select: none;" title="اضغط مرتين لدخول الإدارة">تصميم م/ <strong>بولس سمير</strong></span>
+          <a href="https://wa.me/201093939137" target="_blank" class="whatsapp-header-badge">
+            <span class="desktop-only">💬 واتساب الدعم: 01093939137</span>
+            <span class="mobile-only">💬 واتساب</span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section id="authScreen" class="center-screen">
+          <div class="welcome-panel">
+            <h2>اعرف جارك وتواصل معاه</h2>
+            <form id="nationalIdAuthForm" class="auth-options">
+              <input id="loginNationalId" type="text" inputmode="numeric" placeholder="الرقم القومي (14 رقم)" required />
+              <input id="loginPassword" type="password" placeholder="كلمة المرور (أرقام فقط)" required />
+              <button class="primary-btn wide-btn" type="submit">تسجيل الدخول</button>
+              <div class="divider"><span>أو</span></div>
+              <button id="goToRegisterBtn" class="ghost-btn wide-btn" type="button">إنشاء حساب جديد</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="forcePasswordChangePanel" class="center-screen hidden">
+          <div class="welcome-panel danger-panel">
+            <h2>تغيير كلمة المرور إلزامي</h2>
+            <p>قامت الإدارة بتعيين كلمة مرور جديدة لك، يرجى إدخال كلمة مرور جديدة خاصة بك للمتابعة.</p>
+            <form id="forcePasswordChangeForm" class="auth-options" style="margin-top: 20px;">
+              <input id="newForcedPassword" type="password" placeholder="كلمة المرور الجديدة (أرقام فقط)" required />
+              <button class="primary-btn wide-btn" type="submit">تحديث ومتابعة</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="registrationPanel" class="center-screen hidden">
+          <div class="work-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">تسجيل الساكن</span>
+                <h2>بيانات السكن الأساسية</h2>
+              </div>
+              <span class="status-pill">تسجيل مرة واحدة</span>
+            </div>
+
+            <form id="registrationForm" class="form-grid">
+              <label>
+                الاسم بالكامل
+                <input id="fullName" name="fullName" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                الرقم القومي
+                <input id="nationalId" name="nationalId" type="text" inputmode="numeric" maxlength="14" placeholder="14 رقم إنجليزي" required />
+              </label>
+              <label>
+                كلمة المرور (للدخول لاحقاً)
+                <input id="registerPassword" name="password" type="password" inputmode="numeric" placeholder="أرقام إنجليزية فقط" required />
+              </label>
+              <label>
+                رقم الموبايل
+                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="أرقام إنجليزية" required />
+              </label>
+              <label>
+                الوظيفة
+                <input id="job" name="job" type="text" required />
+              </label>
+              <label>
+                المنطقة
+                <select id="area" name="area" required>
+                  <option value="">اختار المنطقة</option>
+                  <option value="zahraa">الزهراء</option>
+                  <option value="s77">الـ 77</option>
+                  <option value="minha">المنحة</option>
+                  <option value="carnation">القرنفل</option>
+                </select>
+              </label>
+              <label>
+                رقم العمارة
+                <input id="building" name="building" type="text" inputmode="numeric" placeholder="أرقام إنجليزية فقط" required />
+              </label>
+              <label>
+                رقم الشقة
+                <input id="apartment" name="apartment" type="text" inputmode="numeric" required />
+              </label>
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">تسجيل الحساب والدخول</button>
+                <button id="backToLoginBtn" class="ghost-btn" type="button">رجوع للدخول</button>
+                <span id="registrationHint" class="form-hint"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="residentArea" class="hidden">
+
+          <div id="blockedPanel" class="work-panel danger-panel hidden">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">حالة العضوية</span>
+                <h2>تم حظر الحساب مؤقتًا</h2>
+              </div>
+            </div>
+          </div>
+
+          <div id="residentDashboard" class="dashboard-layout hidden">
+            <aside class="sidebar">
+              <div class="sidebar-header">
+                <h2>لوحة الساكن</h2>
+              </div>
+              <nav class="side-nav">
+                <button class="nav-item" type="button" data-tab="homeDashboardPanel">
+                  <span class="icon">🏠</span> الرئيسية
+                </button>
+                <button class="nav-item active" type="button" data-tab="neighborsPanel">
+                  <span class="icon">👥</span> الجيران
+                </button>
+                <button class="nav-item" type="button" data-tab="chatPanel">
+                  <span class="icon">💬</span> الشات
+                </button>
+                <button class="nav-item" type="button" data-tab="privateChatsPanel">
+                  <span class="icon">✉️</span> الشات الخاص
+                  <span id="privateChatsBadge" class="nav-badge hidden"></span>
+                </button>
+                <button class="nav-item" type="button" data-tab="duesPanel">
+                  <span class="icon">💵</span> الاشتراكات
+                  <span id="duesBadge" class="nav-badge hidden"></span>
+                </button>
+                <button class="nav-item" type="button" data-tab="maintenancePanel">
+                  <span class="icon">🔧</span> الشكاوى والصيانة
+                  <span id="maintenanceBadge" class="nav-badge hidden"></span>
+                </button>
+                <button class="nav-item" type="button" data-tab="marketplacePanel">
+                  <span class="icon">🛒</span> سوق الجيران
+                </button>
+                <button class="nav-item" type="button" data-tab="pollsPanel">
+                  <span class="icon">📊</span> الاستفتاءات
+                  <span id="pollsBadge" class="nav-badge hidden"></span>
+                </button>
+                <button class="nav-item" type="button" data-tab="residentRequestsPanel">
+                  <span class="icon">📱</span> الطلبات
+                  <span id="requestsBadge" class="nav-badge hidden"></span>
+                </button>
+                <button class="nav-item" type="button" data-tab="notificationsPanel">
+                  <span class="icon">🔔</span> التنبيهات
+                  <span id="alertsBadge" class="nav-badge hidden"></span>
+                </button>
+                <button id="buildingAdminNavBtn" class="nav-item hidden" type="button" data-tab="buildingAdminPanel">
+                  <span class="icon">👑</span> إدارة العمارة
+                </button>
+              </nav>
+              <div class="sidebar-footer">
+                <button id="editMyDataBtn" class="ghost-btn wide-btn" type="button">✏️ بياناتي</button>
+                <button id="residentSignOutBtn" class="danger-btn wide-btn" type="button">🚪 خروج</button>
+              </div>
+            </aside>
+
+            <!-- Mobile Bottom Navigation -->
+            <nav class="bottom-nav">
+              <button class="bottom-nav-item" type="button" data-tab="homeDashboardPanel">
+                <span class="icon">🏠</span>
+                <span>الرئيسية</span>
+              </button>
+              <button class="bottom-nav-item active" type="button" data-tab="neighborsPanel">
+                <span class="icon">👥</span>
+                <span>الجيران</span>
+              </button>
+              <button class="bottom-nav-item" type="button" data-tab="chatPanel">
+                <span class="icon">💬</span>
+                <span>الشات</span>
+              </button>
+              <button class="bottom-nav-item" type="button" data-tab="privateChatsPanel">
+                <span class="icon">✉️</span>
+                <span>الخاص</span>
+                <span id="mobilePrivateChatsBadge" class="nav-badge hidden"></span>
+              </button>
+              <button class="bottom-nav-item" type="button" data-tab="morePanel">
+                <span class="icon">⚙️</span>
+                <span>المزيد</span>
+                <span id="mobileMoreBadge" class="nav-badge hidden"></span>
+              </button>
+            </nav>
+
+            <main class="main-content">
+              <section class="profile-strip">
+                <div class="profile-greeting">
+                  <span id="profileWelcomePrefix">أهلاً بك</span>
+                  <strong id="profileName">-</strong>
+                </div>
+                <div class="profile-meta-details" style="margin-right: auto; display: flex; gap: 24px; align-items: center;">
+                  <div>
+                    <span>عمارة</span>
+                    <strong id="profileBuilding">-</strong>
+                  </div>
+                  <div>
+                    <span>شقة</span>
+                    <strong id="profileApartment">-</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section id="homeDashboardPanel" class="tab-panel hidden">
+                <div class="toolbar" style="margin-bottom: 24px;">
+                  <h3>🏠 لوحة الخدمات السكنية</h3>
+                </div>
+                
+                <div class="more-grid-menu" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;">
+                  <div class="more-menu-card" data-action="goToNeighbors" style="cursor: pointer;">
+                    <span class="icon" style="color: #0A84FF;">👥</span>
+                    <h4>دليل الجيران (العمارة)</h4>
+                    <p>استعراض جيران العمارة والتواصل</p>
+                  </div>
+                  <div class="more-menu-card" data-action="goToChat" style="cursor: pointer;">
+                    <span class="icon" style="color: #64D2FF;">💬</span>
+                    <h4>الشات العام للمنطقة</h4>
+                    <p>مراسلة جميع سكان المنطقة</p>
+                  </div>
+                  <div class="more-menu-card" data-action="goToPrivateChats" style="cursor: pointer;">
+                    <span class="icon" style="color: #5E5CE6;">✉️</span>
+                    <h4>المحادثات الخاصة</h4>
+                    <p>الرسائل الخاصة المباشرة مع الجيران</p>
+                    <span id="homePrivateChatsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToDues" style="cursor: pointer;">
+                    <span class="icon" style="color: #30D158;">💵</span>
+                    <h4>صندوق واشتراكات العمارة</h4>
+                    <p>متابعة الدفعات والاشتراكات السنوية</p>
+                    <span id="homeDuesBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToMaintenance" style="cursor: pointer;">
+                    <span class="icon" style="color: #FF9F0A;">🔧</span>
+                    <h4>بلاغات الشكاوى والصيانة</h4>
+                    <p>تقديم بلاغات ومتابعة إصلاحات العمارة</p>
+                    <span id="homeMaintenanceBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToMarketplace" style="cursor: pointer;">
+                    <span class="icon" style="color: #FF375F;">🛒</span>
+                    <h4>سوق الجيران المحلي</h4>
+                    <p>بيع وشراء الخدمات والسلع مع الجيران</p>
+                  </div>
+                  <div class="more-menu-card" data-action="goToPolls" style="cursor: pointer;">
+                    <span class="icon" style="color: #FFD60A;">📊</span>
+                    <h4>الاستفتاءات والقرارات</h4>
+                    <p>المشاركة بالتصويت وإبداء الرأي</p>
+                    <span id="homePollsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToRequests" style="cursor: pointer;">
+                    <span class="icon" style="color: #BFDBFE;">📱</span>
+                    <h4>طلبات أرقام الموبايل</h4>
+                    <p>متابعة طلبات أرقام الجيران الواردة</p>
+                    <span id="homeRequestsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToNotifications" style="cursor: pointer;">
+                    <span class="icon" style="color: #AF52DE;">🔔</span>
+                    <h4>التنبيهات والإشعارات</h4>
+                    <p>عرض إعلانات وتنبيهات الإدارة والعمائر</p>
+                    <span id="homeAlertsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div id="homeBuildingAdminCard" class="more-menu-card hidden" data-action="goToBuildingAdmin" style="cursor: pointer;">
+                    <span class="icon" style="color: #FFD60A;">👑</span>
+                    <h4>إدارة عماراتي</h4>
+                    <p>لوحة التحكم والضبط لأدمن العمارة</p>
+                  </div>
+                  <div class="more-menu-card" data-action="goToEditProfile" style="cursor: pointer;">
+                    <span class="icon" style="color: #8E8E93;">✏️</span>
+                    <h4>تحديث بياناتي</h4>
+                    <p>تعديل الاسم والوظيفة وكلمة المرور</p>
+                  </div>
+                  <div class="more-menu-card" data-action="showEmergency" style="cursor: pointer;">
+                    <span class="icon" style="color: #FF453A;">🚨</span>
+                    <h4>أرقام الطوارئ والدليل</h4>
+                    <p>الاتصال السريع بالطوارئ ومرافق المنطقة</p>
+                  </div>
+                </div>
+              </section>
+
+              <section id="neighborsPanel" class="tab-panel">
+                <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+                  <label class="search-box" style="flex: 1; min-width: 200px;">
+                    بحث عن جار
+                    <input id="neighborSearch" type="search" placeholder="اسم، شقة، وظيفة..." />
+                  </label>
+                  <div class="building-legend" style="display: flex; gap: 12px; font-size: 12px; align-items: center;">
+                    <span style="display: flex; align-items: center; gap: 6px;"><span class="legend-dot current"></span> شقتك</span>
+                    <span style="display: flex; align-items: center; gap: 6px;"><span class="legend-dot occupied"></span> مسكونة</span>
+                    <span style="display: flex; align-items: center; gap: 6px;"><span class="legend-dot empty"></span> شاغرة</span>
+                  </div>
+                </div>
+                <div class="building-container-wrapper" style="margin-top: 24px;">
+                  <div class="building-roof"></div>
+                  <div id="neighborsBuildingGrid" class="building-grid">
+                    <!-- Dynamic floors go here -->
+                  </div>
+                  <div class="building-ground"></div>
+                </div>
+              </section>
+
+              <section id="chatPanel" class="tab-panel hidden">
+                <div id="chatMessages" class="chat-box"></div>
+                <form id="chatForm" class="chat-form">
+                  <input id="chatInput" type="text" maxlength="300" placeholder="اكتب رسالة للجيران" required />
+                  <button class="primary-btn" type="submit">إرسال</button>
+                </form>
+              </section>
+
+              <section id="privateChatsPanel" class="tab-panel hidden" style="padding: 0; overflow: hidden;">
+                <div class="private-chats-layout">
+                  <aside class="conversations-sidebar">
+                    <div class="conversations-header">
+                      <h3>المحادثات النشطة</h3>
+                    </div>
+                    <div id="conversationsList" class="conversations-list"></div>
+                  </aside>
+                  <main class="conversation-area">
+                    <div id="activeConversationEmpty" class="empty-state">
+                      <div class="empty-icon">✉️</div>
+                      <p>اختر جاراً من القائمة لبدء شات خاص، أو اضغط 💬 بجوار الاسم في قائمة الجيران.</p>
+                    </div>
+                    <div id="activeConversationContent" class="conversation-content hidden">
+                      <div class="conversation-header">
+                        <button id="backToConversationsBtn" class="ghost-btn mobile-only-btn" type="button" style="margin-left: 12px; min-height: 36px; padding: 0 12px;">🔙 رجوع</button>
+                        <h3 id="activeChatName">شات خاص</h3>
+                        <div class="conversation-actions" style="margin-right: auto;">
+                          <button id="reportAbuseBtn" class="danger-btn mini-btn" type="button" style="display: flex; align-items: center; gap: 4px;">⚠️ إبلاغ عن إساءة</button>
+                        </div>
+                      </div>
+                      <div id="activeChatMessages" class="chat-box" style="flex: 1; margin-bottom: 12px;"></div>
+                      <form id="activeChatForm" class="chat-form">
+                        <input id="activeChatInput" type="text" maxlength="300" placeholder="اكتب رسالتك..." required />
+                        <button class="primary-btn" type="submit">إرسال</button>
+                      </form>
+                    </div>
+                  </main>
+                </div>
+              </section>
+
+              <section id="residentRequestsPanel" class="tab-panel hidden">
+                <div id="residentRequestsList" class="stack-list"></div>
+              </section>
+
+              <section id="notificationsPanel" class="tab-panel hidden">
+                <div id="notificationsList" class="stack-list"></div>
+              </section>
+
+              <section id="buildingAdminPanel" class="tab-panel hidden">
+                <div class="toolbar multi-toolbar">
+                  <h3>سكان عمارتي</h3>
+                  <button id="buildingAddResidentBtn" class="primary-btn" type="button">إضافة ساكن للعمارة</button>
+                </div>
+                <div id="buildingResidentsTable" class="responsive-table"></div>
+
+                <div class="toolbar" style="margin-top: 32px;">
+                  <h3>إرسال تنبيه للعمارة</h3>
+                </div>
+                <form id="buildingAlertForm" class="form-grid alert-form">
+                  <label>
+                    عنوان التنبيه
+                    <input id="buildingAlertTitle" type="text" required />
+                  </label>
+                  <label class="span-2">
+                    نص التنبيه
+                    <textarea id="buildingAlertBody" rows="3" required></textarea>
+                  </label>
+                </form>
+              </section>
+
+              <section id="duesPanel" class="tab-panel hidden">
+                <div class="dues-header-card">
+                  <h3>💵 صندوق واشتراكات العمارة</h3>
+                  <p>متابعة المساهمات والاشتراكات الشهرية لصيانة ونظافة العمارة والخدمات المشتركة.</p>
+                  <div class="dues-progress-container">
+                    <div style="display: flex; justify-content: space-between; font-weight: 800;">
+                      <span>نسبة سداد اشتراكاتك السنوية لعام <span class="current-year-placeholder">2026</span></span>
+                      <span id="duesProgressPercent">0%</span>
+                    </div>
+                    <div class="dues-progress-bar-bg">
+                      <div id="duesProgressBarFill" class="dues-progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="toolbar">
+                  <h3>حالة دفع الشهور للسنة الحالية</h3>
+                </div>
+                <div id="duesMonthsContainer" class="dues-months-grid">
+                  <!-- Month badges will be generated by JS -->
+                </div>
+              </section>
+
+              <section id="maintenancePanel" class="tab-panel hidden">
+                <div class="toolbar">
+                  <h3>🔧 بلاغات الصيانة والشكاوى للعمارة</h3>
+                  <button id="addComplaintBtn" class="primary-btn" type="button">📝 تقديم بلاغ جديد</button>
+                </div>
+                <div id="maintenanceList" class="stack-list">
+                  <!-- Complaints will be rendered here -->
+                </div>
+              </section>
+
+              <section id="marketplacePanel" class="tab-panel hidden">
+                <div class="toolbar">
+                  <h3>🛒 سوق الجيران ودليل الخدمات المهنية</h3>
+                  <div class="marketplace-header-actions">
+                    <button id="addMarketplaceAdBtn" class="primary-btn" type="button">➕ إضافة إعلان</button>
+                  </div>
+                </div>
+                <div id="marketplaceList" class="marketplace-grid">
+                  <!-- Ads will be rendered here -->
+                </div>
+              </section>
+
+              <section id="pollsPanel" class="tab-panel hidden">
+                <div class="toolbar">
+                  <h3>📊 الاستفتاءات والقرارات التشاركية للعمارة</h3>
+                </div>
+                <div id="pollsList" class="polls-grid">
+                  <!-- Polls will be rendered here -->
+                </div>
+              </section>
+
+              <section id="morePanel" class="tab-panel hidden">
+                <div class="toolbar">
+                  <h3>📱 لوحة الخدمات والمزيد</h3>
+                </div>
+                <div class="more-grid-menu">
+                  <div class="more-menu-card" data-action="goToRequests">
+                    <span class="icon">📱</span>
+                    <h4>الطلبات الواردة والصادرة</h4>
+                    <p>متابعة طلبات أرقام الجيران</p>
+                    <span id="moreRequestsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToNotifications">
+                    <span class="icon">🔔</span>
+                    <h4>التنبيهات والإشعارات</h4>
+                    <p>تنبيهات الإدارة والعمائر</p>
+                    <span id="moreNotificationsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToDues">
+                    <span class="icon">💵</span>
+                    <h4>صندوق واشتراكات العمارة</h4>
+                    <p>متابعة الدفعات والشهور</p>
+                    <span id="moreDuesBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToMaintenance">
+                    <span class="icon">🔧</span>
+                    <h4>بلاغات الصيانة والشكاوى</h4>
+                    <p>تقديم بلاغات ومتابعة حلها</p>
+                    <span id="moreMaintenanceBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div class="more-menu-card" data-action="goToPolls">
+                    <span class="icon">📊</span>
+                    <h4>الاستفتاءات والقرارات</h4>
+                    <p>المشاركة بالتصويت وإبداء الرأي</p>
+                    <span id="morePollsBadge" class="nav-badge hidden"></span>
+                  </div>
+                  <div id="moreMenuBuildingAdminCard" class="more-menu-card hidden" data-action="goToBuildingAdmin">
+                    <span class="icon">👑</span>
+                    <h4>إدارة عماراتي</h4>
+                    <p>لوحة التحكم لأدمن العمارة</p>
+                  </div>
+                  <div class="more-menu-card" data-action="goToEditProfile">
+                    <span class="icon">✏️</span>
+                    <h4>بياناتي وكلمة المرور</h4>
+                    <p>تحديث الاسم أو تغيير السر</p>
+                  </div>
+                  <div class="more-menu-card" data-action="showEmergency">
+                    <span class="icon">🚨</span>
+                    <h4>أرقام الطوارئ والدليل</h4>
+                    <p>دليل الطوارئ وخدمات العمارة</p>
+                  </div>
+                  <div class="more-menu-card" data-action="logout" style="border-color: rgba(225, 29, 72, 0.35); grid-column: span 2;">
+                    <span class="icon" style="color: var(--danger);">🚪</span>
+                    <h4 style="color: var(--danger);">تسجيل الخروج</h4>
+                    <p>خروج آمن من الحساب</p>
+                  </div>
+                </div>
+              </section>
+
+            </main>
+          </div>
+        </section>
+
+        <section id="adminArea" class="hidden">
+          <div id="adminLoginPanel" class="work-panel compact-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">الإدارة</span>
+                <h2>تسجيل دخول الإدارة</h2>
+              </div>
+            </div>
+            <form id="adminAuthForm" class="form-grid">
+              <label>
+                رمز المرور (PIN)
+                <input id="adminPassword" type="password" inputmode="numeric" placeholder="••••" required />
+              </label>
+              <div class="form-actions">
+                <button class="primary-btn wide-btn" type="submit">دخول الإدارة</button>
+              </div>
+            </form>
+            <p id="adminSetupHint" class="form-hint"></p>
+          </div>
+
+          <div id="adminDashboard" class="dashboard-layout hidden">
+            <aside class="sidebar admin-sidebar">
+              <div class="sidebar-header">
+                <h2>لوحة الإدارة</h2>
+              </div>
+              <nav class="side-nav">
+                <button class="admin-tab-btn active" type="button" data-tab="adminResidentsPanel">
+                  <span class="icon">👥</span> السكان
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminPhoneRequestsPanel">
+                  <span class="icon">📱</span> الطلبات
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminDuesPanel">
+                  <span class="icon">💵</span> اشتراكات السكان
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminMaintenancePanel">
+                  <span class="icon">🔧</span> شكاوى الصيانة
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminPollsPanel">
+                  <span class="icon">📊</span> الاستفتاءات العامة
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminMarketplacePanel">
+                  <span class="icon">🛒</span> إدارة السوق
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminReportsPanel">
+                  <span class="icon">⚠️</span> البلاغات
+                  <span id="adminReportsBadge" class="nav-badge hidden"></span>
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminPrivateChatsPanel">
+                  <span class="icon">✉️</span> الشات الخاص
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminAlertsPanel">
+                  <span class="icon">🔔</span> تنبيه
+                </button>
+                <button class="admin-tab-btn" type="button" data-tab="adminChatPanel">
+                  <span class="icon">💬</span> الشات العام
+                </button>
+              </nav>
+              <div class="sidebar-footer">
+                <button id="adminSignOutBtn" class="danger-btn wide-btn" type="button">🚪 تسجيل الخروج</button>
+              </div>
+            </aside>
+
+            <main class="main-content">
+              <section class="dashboard-head">
+                <div class="quick-stats">
+                  <div>
+                    <span id="adminResidentsCount">0</span>
+                    <small>ساكن</small>
+                  </div>
+                  <div>
+                    <span id="adminBlockedCount">0</span>
+                    <small>محظور</small>
+                  </div>
+                  <div>
+                    <span id="adminPendingCount">0</span>
+                    <small>طلب معلق</small>
+                  </div>
+                </div>
+              </section>
+
+            <section id="adminResidentsPanel" class="tab-panel">
+              <div class="toolbar multi-toolbar">
+                <label class="search-box">
+                  بحث
+                  <input id="adminSearch" type="search" placeholder="اسم، رقم قومي، منطقة، عمارة" />
+                </label>
+                <select id="adminAreaFilter">
+                  <option value="">كل المناطق</option>
+                  <option value="zahraa">الزهراء</option>
+                  <option value="s77">الـ 77</option>
+                  <option value="minha">المنحة</option>
+                  <option value="carnation">القرنفل</option>
+                </select>
+                <button id="addResidentBtn" class="ghost-btn" type="button">إضافة ساكن</button>
+                <button id="viewDeletedResidentsBtn" class="ghost-btn" type="button" style="border-color: var(--amber-soft); color: var(--amber);">🗑️ السكان المحذوفين</button>
+                <button id="exportExcelBtn" class="primary-btn" type="button">تصدير Excel</button>
+              </div>
+              <div id="adminResidentsTable" class="responsive-table"></div>
+            </section>
+
+            <section id="adminPhoneRequestsPanel" class="tab-panel hidden">
+              <div id="adminPhoneRequestsList" class="stack-list"></div>
+            </section>
+
+            <section id="adminAlertsPanel" class="tab-panel hidden">
+              <form id="adminAlertForm" class="form-grid alert-form">
+                <label>
+                  الإرسال إلى
+                  <select id="alertTargetType">
+                    <option value="all">كل السكان النشطين</option>
+                    <option value="resident">ساكن محدد</option>
+                    <option value="scope">منطقة وعمارة</option>
+                  </select>
+                </label>
+                <label id="alertResidentLabel" class="hidden">
+                  الساكن
+                  <select id="alertResident"></select>
+                </label>
+                <label id="alertAreaLabel" class="hidden">
+                  المنطقة
+                  <select id="alertArea">
+                    <option value="zahraa">الزهراء</option>
+                    <option value="s77">الـ 77</option>
+                    <option value="minha">المنحة</option>
+                    <option value="carnation">القرنفل</option>
+                  </select>
+                </label>
+                <label id="alertBuildingLabel" class="hidden">
+                  العمارة
+                  <input id="alertBuilding" type="text" inputmode="numeric" />
+                </label>
+                <label>
+                  عنوان التنبيه
+                  <input id="alertTitle" type="text" required />
+                </label>
+                <label class="span-2">
+                  نص التنبيه
+                  <textarea id="alertBody" rows="4" required></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="primary-btn" type="submit">إرسال التنبيه</button>
+                  <span id="alertResult" class="form-hint"></span>
+                </div>
+              </form>
+            </section>
+
+            <section id="adminDuesPanel" class="tab-panel hidden">
+              <div class="toolbar multi-toolbar">
+                <h3>💵 لوحة إدارة اشتراكات السكان</h3>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                  <select id="adminDuesAreaFilter" class="filter-select">
+                    <option value="zahraa">الزهراء</option>
+                    <option value="s77">الـ 77</option>
+                    <option value="minha">المنحة</option>
+                    <option value="carnation">القرنفل</option>
+                  </select>
+                  <input id="adminDuesBuildingFilter" type="text" inputmode="numeric" placeholder="رقم العمارة" style="width: 100px;" />
+                  <select id="adminDuesYearFilter" class="filter-select">
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                  </select>
+                  <button id="adminLoadDuesBtn" class="primary-btn" type="button" style="min-height: 44px;">عرض الاشتراكات</button>
+                </div>
+              </div>
+              
+              <div id="adminDuesContainer" class="responsive-table">
+                <div class="empty-state">اختر المنطقة وعمارة لعرض جدول الاشتراكات</div>
+              </div>
+            </section>
+
+            <section id="adminMaintenancePanel" class="tab-panel hidden">
+              <div class="toolbar">
+                <h3>🔧 الإشراف على شكاوى وصيانة العمائر</h3>
+                <select id="adminMaintenanceStatusFilter" class="filter-select">
+                  <option value="all">كل الحالات</option>
+                  <option value="pending">معلق (جديد)</option>
+                  <option value="in_progress">قيد العمل</option>
+                  <option value="resolved">تم الحل</option>
+                </select>
+              </div>
+              <div id="adminMaintenanceList" class="stack-list">
+                <!-- Complaints will be rendered here -->
+              </div>
+            </section>
+
+            <section id="adminPollsPanel" class="tab-panel hidden">
+              <div class="toolbar">
+                <h3>📊 إدارة الاستفتاءات والقرارات التشاركية</h3>
+                <button id="adminCreatePollBtn" class="primary-btn" type="button">➕ إنشاء استفتاء جديد</button>
+              </div>
+              <div id="adminPollsList" class="stack-list">
+                <!-- Admin polls will be rendered here -->
+              </div>
+            </section>
+
+            <section id="adminMarketplacePanel" class="tab-panel hidden">
+              <!-- ═══ قسم إعدادات الحد اليومي/الأسبوعي/الشهري ═══ -->
+              <div class="marketplace-limits-card">
+                <div class="marketplace-limits-header">
+                  <span class="limits-icon">⚙️</span>
+                  <div>
+                    <h4>حدود نشر الإعلانات للساكن الواحد</h4>
+                    <p>تحكم في عدد الإعلانات المسموح لكل ساكن بنشرها</p>
+                  </div>
+                </div>
+                <div class="limits-grid">
+                  <label class="limit-input-group">
+                    <span class="limit-label">📅 يومياً</span>
+                    <input id="marketplaceDailyLimit" type="number" min="0" max="50" value="2" />
+                    <span class="limit-unit">إعلان</span>
+                  </label>
+                  <label class="limit-input-group">
+                    <span class="limit-label">📆 أسبوعياً</span>
+                    <input id="marketplaceWeeklyLimit" type="number" min="0" max="200" value="5" />
+                    <span class="limit-unit">إعلان</span>
+                  </label>
+                  <label class="limit-input-group">
+                    <span class="limit-label">🗓️ شهرياً</span>
+                    <input id="marketplaceMonthlyLimit" type="number" min="0" max="500" value="15" />
+                    <span class="limit-unit">إعلان</span>
+                  </label>
+                </div>
+                <button id="saveMarketplaceLimitsBtn" class="primary-btn" type="button">💾 حفظ الإعدادات</button>
+              </div>
+
+              <!-- ═══ قسم الإعلانات المعلقة بانتظار الموافقة ═══ -->
+              <div class="marketplace-section-header pending-header">
+                <span>⏳ معلقة بانتظار الموافقة</span>
+                <span id="pendingAdsCount" class="badge-count">0</span>
+              </div>
+              <div id="adminMarketplacePendingList" class="stack-list">
+                <!-- Pending ads rendered here -->
+              </div>
+
+              <!-- ═══ قسم الإعلانات المعتمدة ═══ -->
+              <div class="marketplace-section-header approved-header" style="margin-top: 24px;">
+                <span>✅ إعلانات معتمدة ومنشورة</span>
+              </div>
+              <div id="adminMarketplaceList" class="stack-list">
+                <!-- Approved ads will be rendered here for moderation -->
+              </div>
+            </section>
+
+            <section id="adminReportsPanel" class="tab-panel hidden">
+              <div id="adminReportsList" class="stack-list"></div>
+            </section>
+
+            <section id="adminPrivateChatsPanel" class="tab-panel hidden">
+              <div id="adminPrivateChatsList" class="stack-list"></div>
+            </section>
+
+            <section id="adminChatPanel" class="tab-panel hidden">
+              <div class="toolbar">
+                <button id="refreshAdminChatBtn" class="ghost-btn" type="button">تحديث الشات</button>
+              </div>
+              <div id="adminChatList" class="stack-list"></div>
+            </section>
+            </main>
+          </div>
+        </section>
+      </main>
+
+    <dialog id="neighborDetailDialog">
+      <div id="neighborDetailCard" class="dialog-card">
+        <!-- Dynamic content will be inserted here -->
+      </div>
+    </dialog>
+
+    <dialog id="phoneRequestDialog">
+      <form id="phoneRequestForm" method="dialog" class="dialog-card">
+        <h3>طلب رقم موبايل الجار</h3>
+        <p id="phoneRequestTarget"></p>
+        <label>
+          سبب الطلب
+          <textarea id="phoneRequestReason" rows="4" required></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="ghost-btn" value="cancel" type="button" id="cancelPhoneRequestBtn">إلغاء</button>
+          <button class="primary-btn" value="default" type="submit">إرسال الطلب</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="residentEditorDialog">
+      <form id="residentEditorForm" method="dialog" class="dialog-card editor-dialog">
+        <h3 id="residentEditorTitle">بيانات الساكن</h3>
+        <input id="editorUid" type="hidden" />
+        <div class="form-grid">
+          <label>
+            الاسم
+            <input id="editorName" type="text" required />
+          </label>
+          <label>
+            الرقم القومي
+            <input id="editorNationalId" type="text" inputmode="numeric" maxlength="14" required />
+          </label>
+          <label>
+            الموبايل
+            <input id="editorPhone" type="tel" required />
+          </label>
+          <label>
+            الوظيفة
+            <input id="editorJob" type="text" required />
+          </label>
+          <label>
+            المنطقة
+            <select id="editorArea" required>
+              <option value="zahraa">الزهراء</option>
+              <option value="s77">الـ 77</option>
+              <option value="minha">المنحة</option>
+              <option value="carnation">القرنفل</option>
+            </select>
+          </label>
+          <label>
+            العمارة
+            <input id="editorBuilding" type="text" inputmode="numeric" required />
+          </label>
+          <label>
+            الشقة
+            <input id="editorApartment" type="text" inputmode="numeric" required />
+          </label>
+          <label id="editorStatusLabel">
+            الحالة
+            <select id="editorStatus">
+              <option value="active">نشط</option>
+              <option value="blocked">محظور</option>
+            </select>
+          </label>
+          <label id="editorPasswordLabel" class="hidden">
+            الرقم السري
+            <input id="editorPassword" type="password" inputmode="numeric" placeholder="أرقام فقط" />
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button id="cancelEditorBtn" class="ghost-btn" type="button">إلغاء</button>
+          <button class="primary-btn" type="submit">حفظ</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="adminResetPasswordDialog">
+      <form id="adminResetPasswordForm" method="dialog" class="dialog-card">
+        <h3>تغيير كلمة المرور للساكن</h3>
+        <p id="resetPasswordTargetName"></p>
+        <label>
+          كلمة المرور الجديدة (أرقام فقط)
+          <input id="adminNewPassword" type="password" inputmode="numeric" required />
+        </label>
+        <div class="dialog-actions">
+          <button class="ghost-btn" value="cancel" type="button" id="cancelResetPasswordBtn">إلغاء</button>
+          <button class="primary-btn" type="submit">تغيير وإجبار الساكن</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="notificationModal">
+      <form method="dialog" class="dialog-card">
+        <h3 id="notificationModalTitle">تنبيه جديد</h3>
+        <p id="notificationModalBody"></p>
+        <div class="dialog-actions">
+          <button id="notificationIgnoreBtn" class="ghost-btn" type="button">تجاهل</button>
+          <button id="notificationDoneBtn" class="primary-btn" type="button">تم</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="adminViewChatDialog">
+      <div class="dialog-card" style="width: 100%; height: 550px; padding: 20px; display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3 id="adminViewChatTitle" style="margin:0;">تفاصيل المحادثة الخاصة</h3>
+          <button id="closeAdminViewChatBtn" class="ghost-btn" type="button">إغلاق</button>
+        </div>
+        <div id="adminViewChatMessages" class="chat-box" style="flex: 1; height: auto;"></div>
+      </div>
+    </dialog>
+
+    <dialog id="createMarketplaceAdDialog">
+      <form id="createMarketplaceAdForm" method="dialog" class="dialog-card">
+        <h3>➕ إضافة إعلان جديد في سوق الجيران</h3>
+        <div class="form-grid">
+          <label class="span-2">
+            عنوان الإعلان (مثال: خلاط كهربائي للبيع، مدرس لغة إنجليزية)
+            <input id="adTitle" type="text" required />
+          </label>
+          <label class="span-2">
+            الوصف والتفاصيل
+            <textarea id="adDesc" rows="3" placeholder="اكتب تفاصيل الإعلان ومواعيد التواصل..." required></textarea>
+          </label>
+          <label class="span-2">
+            رقم الهاتف للتواصل (سيظهر للجيران)
+            <input id="adPhone" type="tel" required />
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" id="cancelAdBtn">إلغاء</button>
+          <button class="primary-btn" type="submit">نشر الإعلان</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="createMaintenanceDialog">
+      <form id="createMaintenanceForm" method="dialog" class="dialog-card">
+        <h3>📝 تقديم بلاغ صيانة / شكوى</h3>
+        <p>سيتم إرسال هذا البلاغ مباشرة إلى أدمن العمارة والإدارة العامة لمتابعته واتخاذ اللازم.</p>
+        <div class="form-grid">
+          <label class="span-2">
+            عنوان البلاغ (مثال: عطل في لمبات الدور الثالث، باب العمارة لا يغلق)
+            <input id="complaintTitle" type="text" required />
+          </label>
+          <label class="span-2">
+            تفاصيل المشكلة والشكوى بالكامل
+            <textarea id="complaintDesc" rows="4" placeholder="اكتب وصفاً دقيقاً للمشكلة لمساعدتنا في حلها سريعاً..." required></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" id="cancelComplaintBtn">إلغاء</button>
+          <button class="primary-btn" type="submit">إرسال البلاغ</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="createPollDialog">
+      <form id="createPollForm" method="dialog" class="dialog-card">
+        <h3>📊 إنشاء استفتاء جديد للسكان</h3>
+        <div class="form-grid">
+          <label class="span-2">
+            سؤال الاستفتاء (مثال: هل تؤيد تركيب كاميرات مراقبة في المدخل؟)
+            <input id="pollQuestionInput" type="text" required />
+          </label>
+          <label class="span-2">
+            نطاق الاستفتاء
+            <select id="pollScope" required>
+              <option value="scope">عماراتي الحالية فقط</option>
+              <option value="all">كل سكان المنصة (العامة)</option>
+            </select>
+          </label>
+          <label>
+            الخيار الأول
+            <input id="pollOpt1" type="text" placeholder="نعم / موافق" required />
+          </label>
+          <label>
+            الخيار الثاني
+            <input id="pollOpt2" type="text" placeholder="لا / غير موافق" required />
+          </label>
+          <label>
+            الخيار الثالث (اختياري)
+            <input id="pollOpt3" type="text" placeholder="موافق بشروط" />
+          </label>
+          <label>
+            الخيار الرابع (اختياري)
+            <input id="pollOpt4" type="text" placeholder="أحتاج تفاصيل أكثر" />
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" id="cancelCreatePollBtn">إلغاء</button>
+          <button class="primary-btn" type="submit">نشر الاستفتاء</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="adminComplaintNotesDialog">
+      <form id="adminComplaintNotesForm" method="dialog" class="dialog-card">
+        <h3>⚙️ تحديث حالة البلاغ وملاحظات الإدارة</h3>
+        <input id="complaintEditorId" type="hidden" />
+        <div class="form-grid">
+          <label class="span-2">
+            حالة البلاغ
+            <select id="complaintStatusSelect" required>
+              <option value="pending">معلق (قيد الانتظار)</option>
+              <option value="in_progress">قيد العمل والطلب</option>
+              <option value="resolved">تم الحل والإغلاق</option>
+            </select>
+          </label>
+          <label class="span-2">
+            رد وملاحظات الإدارة (ستظهر للساكن)
+            <textarea id="complaintAdminNotes" rows="3" placeholder="اكتب ردًا توضيحيًا للساكن..." required></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" id="cancelComplaintNotesBtn">إلغاء</button>
+          <button class="primary-btn" type="submit">حفظ التغييرات</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="emergencyContactsDialog">
+      <div class="dialog-card" style="max-height: 80vh; overflow-y: auto;">
+        <h3>🚨 دليل الطوارئ والأرقام السريعة</h3>
+        <p>اتصل مباشرة بالخدمات الأساسية والمرافق العامة عند الحاجة:</p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+          <a href="tel:122" class="primary-btn wide-btn" style="background: var(--danger); justify-content: flex-start; gap: 12px; text-decoration: none;">📞 الشرطة والنجدة (122)</a>
+          <a href="tel:123" class="primary-btn wide-btn" style="background: #b91c1c; justify-content: flex-start; gap: 12px; text-decoration: none;">📞 الإسعاف (123)</a>
+          <a href="tel:180" class="primary-btn wide-btn" style="background: #ea580c; justify-content: flex-start; gap: 12px; text-decoration: none;">📞 الإطفاء والحماية المدنية (180)</a>
+          <a href="tel:129" class="primary-btn wide-btn" style="background: var(--surface-solid); color: var(--ink); border: 1px solid var(--surface-border); justify-content: flex-start; gap: 12px; text-decoration: none;">📞 طوارئ الغاز الطبيعي (129)</a>
+          <a href="tel:121" class="primary-btn wide-btn" style="background: var(--surface-solid); color: var(--ink); border: 1px solid var(--surface-border); justify-content: flex-start; gap: 12px; text-decoration: none;">📞 طوارئ الكهرباء والشبكات (121)</a>
+          <a href="tel:125" class="primary-btn wide-btn" style="background: var(--surface-solid); color: var(--ink); border: 1px solid var(--surface-border); justify-content: flex-start; gap: 12px; text-decoration: none;">📞 طوارئ مياه الشرب والصرف (125)</a>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn wide-btn" type="button" id="closeEmergencyBtn" style="margin-top: 16px;">إغلاق الدليل</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="deletedResidentsDialog">
+      <div class="dialog-card" style="max-width: 600px; width: 95%; max-height: 85vh; display: flex; flex-direction: column;">
+        <h3>🗑️ قائمة السكان المحذوفين</h3>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">
+          قائمة بالسكان الذين تم حذفهم سابقاً. يمكنك استرجاع الساكن ليعود لشقته ونشاطه في التطبيق.
+        </p>
+        
+        <div id="deletedResidentsList" class="stack-list" style="overflow-y: auto; flex-grow: 1; min-height: 200px; max-height: 400px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="empty-state">جاري تحميل البيانات...</div>
+        </div>
+        
+        <div class="dialog-actions" style="margin-top: auto;">
+          <button class="ghost-btn wide-btn" type="button" id="closeDeletedResidentsDialogBtn">إغلاق</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics-compat.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
